@@ -1,11 +1,8 @@
-from flask import Flask
+from flask import Flask, send_from_directory, render_template
 from flask_login import LoginManager
 from routes.usuarios_rota import usuario_bp
 from routes.filas_rota import fila_bp
 from database import db
-from flask_login import LoginManager
-from models.usuario import Usuario
-
 from models.usuario import Usuario
 
 app = Flask(__name__)
@@ -26,6 +23,18 @@ login_manager.login_view = "usuario.login"
 @login_manager.user_loader
 def load_user(id_usuario):
     return db.session.get(Usuario, int(id_usuario))
+
+# --- PWA ---
+# O service worker precisa ser servido na raiz para controlar o site inteiro.
+@app.route("/sw.js")
+def service_worker():
+    resposta = send_from_directory("static", "sw.js", mimetype="application/javascript")
+    resposta.headers["Cache-Control"] = "no-cache"
+    return resposta
+
+@app.route("/offline")
+def offline():
+    return render_template("offline.html")
 
 if __name__ == "__main__":
     with app.app_context():

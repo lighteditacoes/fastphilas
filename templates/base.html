@@ -3,20 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FastPhilas</title>
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>FastPhilas</title>
 </head>
 <body>
-    <header class="topo">
-        <span class="marca">FastPhilas</span>
-    </header>
+    <h1>{% block titulo %}{% endblock %}</h1>
+    
+    {% block conteudo %}
 
-    <main class="container {% block classe_container %}{% endblock %}">
-        <h1>{% block titulo %}{% endblock %}</h1>
+    {% endblock %}
 
-        {% block conteudo %}
-
-        {% endblock %}
-    </main>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("/sw.js")
+                    .then(() => console.log("Service Worker registrado"))
+                    .catch((err) => console.error("Erro no SW:", err));
+            });
+        }
+    </script>
 </body>
 </html>
